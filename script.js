@@ -1,4 +1,4 @@
-// Particle System for Background
+// Particle System for Background organic movement
 class ParticleSystem {
     constructor() {
         this.canvas = document.getElementById('particles-canvas');
