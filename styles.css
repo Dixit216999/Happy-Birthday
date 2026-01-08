@@ -1,0 +1,615 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-purple: #6B46C1;
+    --primary-purple-dark: #553C9A;
+    --secondary-purple: #9333EA;
+    --primary-pink: #F472B6;
+    --secondary-pink: #EC4899;
+    --accent-gold: #F59E0B;
+    --accent-gold-light: #FCD34D;
+    --text-light: #FFFFFF;
+    --text-cream: #FFF7ED;
+    --background-dark: #0F0A1E;
+    --background-dark-secondary: #1A0F2E;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-light);
+    background: linear-gradient(135deg, #2D0A2E 0%, #4A1942 25%, #6B1E57 50%, #3D1F47 75%, #2D0A2E 100%);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Canvas for particles */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Heart animations */
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatHeart 8s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Sections */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content-wrapper {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Opening Section */
+.opening-text {
+    animation: fadeInUp 1.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-gold-light), var(--secondary-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: shimmer 3s ease-in-out infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.name-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-cream);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 30px rgba(244, 114, 182, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-cream);
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.start-button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--secondary-pink), var(--primary-purple));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.start-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.start-button:hover::before {
+    left: 100%;
+}
+
+.start-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(236, 72, 153, 0.6);
+}
+
+/* Message Cards */
+.message-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: cardFadeIn 1.2s ease;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.message-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--text-cream);
+    opacity: 0;
+    animation: fadeInText 0.8s ease forwards;
+}
+
+.message-content p:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.message-content p:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.message-content p:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.message-content p:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeInText {
+    to {
+        opacity: 1;
+    }
+}
+
+.next-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    padding: 0.9rem 2rem;
+    margin-top: 2rem;
+    background: linear-gradient(135deg, var(--primary-purple), var(--secondary-pink));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4);
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(147, 51, 234, 0.6);
+}
+
+/* Poem Section */
+.poem-section {
+    min-height: auto;
+    padding: 4rem 2rem;
+}
+
+.poem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, var(--accent-gold), var(--primary-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.poem-container {
+    text-align: left;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.verse {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--primary-pink);
+    border-radius: 15px;
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+
+.verse.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.verse p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: var(--text-cream);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+.verse p:first-child {
+    color: var(--primary-pink);
+    font-weight: 600;
+}
+
+.poem-signature {
+    text-align: right;
+    margin-top: 3rem;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+}
+
+.poem-signature.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.poem-signature p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    font-style: italic;
+}
+
+.signature-sub {
+    font-size: 1rem !important;
+    color: var(--text-cream) !important;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+.final-btn {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+}
+
+/* Closing Section */
+.closing-card {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.closing-highlight {
+    font-size: 1.2rem !important;
+    color: var(--primary-pink) !important;
+    font-weight: 600 !important;
+    margin: 2rem 0 !important;
+    padding: 1rem;
+    background: rgba(244, 114, 182, 0.1);
+    border-radius: 10px;
+}
+
+.closing-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem !important;
+    color: var(--accent-gold) !important;
+    margin: 2rem 0 !important;
+}
+
+.final-message {
+    font-size: 2rem !important;
+    margin-top: 2rem !important;
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .section {
+        padding: 1.5rem;
+    }
+
+    .message-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .verse {
+        padding: 1.5rem;
+    }
+
+    .verse p {
+        font-size: 1.1rem;
+    }
+
+    .message-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Heart Bomb Explosion */
+.heart-bomb {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: heartBombPulse 0.3s ease-out;
+}
+
+@keyframes heartBombPulse {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.heart-particle {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 9998;
+    animation: heartExplode 1.5s ease-out forwards;
+}
+
+@keyframes heartExplode {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Confetti System */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 9997;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Firework Effect */
+.firework {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9996;
+    animation: fireworkExplode 1s ease-out forwards;
+}
+
+@keyframes fireworkExplode {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--fx), var(--fy));
+        opacity: 0;
+    }
+}
+
+/* Sparkle Effect */
+.sparkle {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 9995;
+    animation: sparkleFloat 2s ease-out forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50px) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Surprise Pop Animation */
+.surprise-pop {
+    position: fixed;
+    font-size: 60px;
+    pointer-events: none;
+    z-index: 10000;
+    animation: surprisePop 1.5s ease-out forwards;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes surprisePop {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+
+    80% {
+        transform: scale(1.2) rotate(340deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Pulse effect on sections */
+@keyframes sectionPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(244, 114, 182, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(244, 114, 182, 0.6);
+    }
+}
+
+/* Click ripple effect */
+.click-ripple {
+    position: fixed;
+    border: 2px solid rgba(244, 114, 182, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: rippleExpand 0.8s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+
+    100% {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
